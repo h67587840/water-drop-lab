@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水滴研究所｜水溶液互動複習</title>
+<style>
+:root{font:16px/1.65 system-ui,sans-serif;color:#173b36;background:#fffdf6;--green:#174d3e;--mint:#e2f4e9;--line:#d1e3d8}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,a,select{touch-action:manipulation}a{color:inherit}button,.btn{border:1px solid var(--line);padding:.58rem .95rem;border-radius:12px;background:white;color:var(--green);font-weight:750;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:#eaf6ee}button:disabled{cursor:default;opacity:.55}.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.primary:hover,button[aria-pressed=true]:hover{background:#246350}:focus-visible{outline:3px solid #b25619;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}nav,main,footer{max-width:1110px;margin:auto;padding:0 24px}nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:13px}nav a{text-decoration:none;font-weight:750}nav div{display:flex;gap:clamp(10px,3vw,30px);flex-wrap:wrap}.brand{font-size:1.2rem}.brand span{display:inline-grid;place-items:center;background:#ddf3e7;border-radius:12px;width:40px;height:40px;margin-right:8px}
+.hero{margin:28px 0 32px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:20px;background:#e2f4e9;border:1px solid #c9e3d1;border-radius:28px;overflow:hidden;min-height:325px}.intro{padding:32px clamp(22px,5vw,56px)}.eyebrow{font-weight:800;color:#376558;font-size:.86rem;letter-spacing:.08em}h1,h2,h3,p{margin:0 0 .65rem}h1{font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.08;letter-spacing:-.055em;margin:.5rem 0 1rem}h2{font-size:clamp(1.5rem,4vw,2rem);line-height:1.2}p{color:#386058}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.art{height:100%;min-height:225px;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#f8fff7 0 42%,transparent 43%),radial-gradient(#9ecbb5 1px,transparent 1px);background-size:100% 100%,19px 19px}.spark{position:absolute;top:18%;left:18%;font-size:2rem;color:#3b866e}.spark:nth-child(2){top:65%;left:78%;color:#b76b39}.cup{width:142px;height:158px;border:5px solid #265e53;border-top:0;border-radius:0 0 25px 25px;position:relative;background:#faffffad;overflow:hidden;box-shadow:7px 9px 0 #acd9c4}.cup:before{content:'';position:absolute;inset:17px 12px auto auto;width:20px;height:58px;background:repeating-linear-gradient(transparent 0 12px,#3e786f 13px 15px);z-index:2}.fill{position:absolute;inset:auto 0 0;height:var(--level,60%);background:var(--liquid,#86dccc);border-top:3px solid #2a7768;border-radius:36% 45% 0 0/10px 12px 0 0;display:grid;place-items:center;transition:background .25s,height .25s}.face{font-size:25px;font-weight:900;letter-spacing:.14em;color:#1e5349}.cup.hero-cup{transform:rotate(-11deg) scale(1.18)}.cup.sediment .fill:after{content:'';position:absolute;bottom:0;width:100%;height:16px;background:radial-gradient(#846437 2px,#f1cc86 3px);background-size:9px 8px}
+section{scroll-margin-top:16px;margin-bottom:28px}.stations{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}.station{text-align:left;padding:15px;border-radius:17px;background:var(--tile);border-color:#d5e1d8}.station span{display:block;font-size:1.55rem;margin-bottom:5px}.station small{display:block;font-weight:500}.station[aria-pressed=true]{box-shadow:0 0 0 2px var(--green);background:var(--tile);color:var(--green)}
+.panel{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(16px,3vw,27px)}.lab{display:grid;grid-template-columns:minmax(175px, .7fr) 1.3fr;gap:20px}.bench{background:#f0f8f3;border-radius:16px;min-height:250px;display:grid;place-items:center;align-content:center;gap:13px;padding:15px;text-align:center}.bench p{margin:0;font-weight:750}.meter{font-variant-numeric:tabular-nums}.controls{display:flex;flex-wrap:wrap;gap:10px}.controls label{display:grid;gap:3px;font-weight:700}.controls select{padding:.42rem;border:1px solid #91b3a6;border-radius:8px;background:white;color:inherit}.readout{margin-top:14px;padding:12px;border-radius:12px;background:#eef7f4;min-height:50px}.tool{display:inline-block;width:64px;height:15px;background:var(--strip,transparent);border-radius:4px;vertical-align:middle}.lamp{font-size:2.5rem}.log{margin:.5rem 0 0;padding-left:1.5rem}.quiz-options{display:grid;gap:8px;max-width:520px}.quiz-options button{text-align:left}.quiz-options .correct{background:#d1f2d7;opacity:1}.quiz-options .wrong{background:#ffe2dd;opacity:1}.quiz-options .chosen{outline:2px solid var(--green);opacity:1}[hidden]{display:none!important}.lesson details{margin:8px 0;padding:9px 12px;background:#f0f8f3;border-radius:10px}.lesson summary{cursor:pointer;font-weight:750}.lesson details p{margin:8px 0 0}footer{color:#496d62;padding-block:0 24px}.split{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:710px){.hero{grid-template-columns:1fr;margin-top:16px;gap:0}.art{min-height:195px}.intro{padding-bottom:18px}.stations{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}@media(max-width:485px){nav,main,footer{padding-inline:14px}.lab{grid-template-columns:1fr}.bench{min-height:220px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header id="top"><nav aria-label="主選單"><a class="brand" href="#top"><span aria-hidden="true">💧</span>水滴研究所</a><div><a href="#lab">實驗室</a><a href="#learn">觀念筆記</a><a href="#practice">測驗</a><a href="#records">我的紀錄</a></div></nav></header>
+<main>
+<section class="hero" aria-labelledby="title"><div class="intro"><div class="eyebrow">國小五年級自然 · 水溶液</div><h1 id="title">神奇的水溶液</h1><p>動手攪一攪、滴一滴、測一測。看看杯子裡藏著哪些秘密！</p><div class="actions"><a class="btn primary" href="#lab">開始實驗 →</a><a class="btn" href="#practice">試試前測</a></div></div><div class="art" aria-hidden="true"><span class="spark">✦</span><span class="spark">✧</span><div class="cup hero-cup"><div class="fill"><span class="face">• ᴗ •</span></div></div></div></section>
+<section id="lab"><h2>選一個實驗站</h2><p>先猜結果，再動手驗證。選擇其他實驗站時可以回來繼續原本的操作。</p><div class="stations" id="stations" aria-label="實驗站"></div><div class="panel lab"><div id="bench" class="bench"></div><div id="work"></div></div></section>
+<section id="learn" class="panel lesson"><h2>觀念筆記</h2>
+<details><summary>溶解與飽和</summary><p>溶解後，溶質仍在水中。固定水量和溫度下，水能溶解的溶質有限。溶液飽和後，繼續加入的固體可能留在杯底。</p></details>
+<details><summary>酸鹼與指示劑</summary><p>酸性會使藍色石蕊試紙變紅，鹼性會使紅色石蕊試紙變藍。中性水溶液不會改變紅、藍石蕊的顏色。</p></details>
+<details><summary>水溶液的導電</summary><p>食鹽溶於水會產生可移動的離子。砂糖溶於水主要以不帶電的分子存在，在本實驗的電路中不會點亮燈泡。</p></details>
+<details><summary>酸鹼中和</summary><p>酸和鹼反應會消耗彼此。混合後的酸鹼性要看加入的量和濃度。白醋和小蘇打反應時還會產生二氧化碳氣泡。</p></details></section>
+<div class="split">
+<section id="practice" class="panel"><h2>練習測驗</h2><p>答完一題就能看解析。</p><div class="actions" id="quiz-menu"><button data-quiz="pre">課前前測</button><button data-quiz="review">單元總複習</button></div><div id="quiz"></div></section>
+<section id="records" class="panel"><h2>我的紀錄</h2><p>紀錄保存在目前使用的瀏覽器。</p><div id="scores"></div><h3>最近的實驗觀察</h3><ul class="log" id="log"></ul></section>
+</div>
+</main>
+<footer>水滴研究所 · 實驗結果為教學示意</footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const stations = [
+  ["dissolve","🧂","溶解","加料、攪拌、加熱","#fff1cf"],
+  ["indicator","🧪","酸鹼指示劑","滴試劑、看變色","#f2e9fe"],
+  ["conduct","💡","導電","接上電路、看亮度","#ffede4"],
+  ["mix","💧","酸鹼中和","逐次加鹼、測酸鹼","#dff3ed"]
+];
+const samples = {
+  lemon:["檸檬汁",2.5,2], vinegar:["白醋",3,2], soda:["汽水",3.5,1],
+  water:["蒸餾水",7,0], salt:["食鹽水",7,3], sugar:["砂糖水",7,0],
+  baking:["小蘇打水",8.3,2], soap:["肥皂水",10,2], lime:["石灰水",12,2]
+};
+const tools = {cabbage:"紫色高麗菜汁",blue:"藍色石蕊試紙",red:"紅色石蕊試紙",ph:"pH 計"};
+const solutes = {salt:"食鹽",sugar:"砂糖",baking:"小蘇打"};
+const limits = {salt:[35.9,36.4,37.1],sugar:[204,238,287],baking:[9.6,12.7,16.4]};
+const fresh = {
+  dissolve:()=>({solute:"salt",volume:100,temp:20,added:0,dissolved:0}),
+  indicator:()=>({sample:"vinegar",tool:"cabbage",observed:false}),
+  conduct:()=>({sample:"salt",connected:false}),
+  mix:()=>({drops:0,tested:false})
+};
+const state = Object.fromEntries(Object.keys(fresh).map(key=>[key,fresh[key]()]));
+let active = "dissolve";
+let history = {lab:[],scores:{}};
+try {
+  const saved = JSON.parse(localStorage.getItem("drop-lab-v1"));
+  if (saved && Array.isArray(saved.lab) && saved.scores) history = saved;
+} catch {}
+function save() {
+  try { localStorage.setItem("drop-lab-v1",JSON.stringify(history)); } catch {}
+  renderHistory();
+}
+function record(message) {
+  history.lab = [message,...history.lab].slice(0,8);
+  save();
+}
+function renderHistory() {
+  const names = {pre:"課前前測",review:"單元總複習"};
+  byId("scores").replaceChildren(...Object.entries(names).map(([key,name])=>{
+    const p = document.createElement("p");
+    p.textContent = name+"｜"+(history.scores[key] ? "最近一次 "+history.scores[key] : "尚未完成");
+    return p;
+  }));
+  byId("log").replaceChildren(...(history.lab.length ? history.lab : ["還沒有觀察紀錄。"]).map(line=>{
+    const li = document.createElement("li"); li.textContent = line; return li;
+  }));
+}
+function select(label,key,options,value) {
+  return '<label>'+label+'<select name="'+key+'">'+Object.entries(options).map(([id,name])=>
+    '<option value="'+id+'"'+(String(value)===id?' selected':'')+'>'+name+'</option>').join("")+'</select></label>';
+}
+function button(action,label,primary=false,disabled=false) {
+  return '<button data-action="'+action+'"'+(primary?' class="primary"':'')+(disabled?' disabled':'')+'>'+label+'</button>';
+}
+function beaker(color,level,sediment=false) {
+  return '<div aria-hidden="true" class="cup '+(sediment?"sediment":"")+'" style="--liquid:'+color+';--level:'+level+'%"><div class="fill"><span class="face">• ᴗ •</span></div></div>';
+}
+function nature(ph) {return ph<7?"酸性":ph>7?"鹼性":"中性";}
+function indicator(ph,tool) {
+  if(tool==="ph") return {name:"pH 約 "+ph.toFixed(1)+"，"+nature(ph)};
+  if(tool==="blue") return ph<7?{name:"藍色試紙變紅",strip:"#d03c62"}:{name:"藍色試紙維持藍色",strip:"#416be4"};
+  if(tool==="red") return ph>7?{name:"紅色試紙變藍",strip:"#416be4"}:{name:"紅色試紙維持紅色",strip:"#d03c62"};
+  if(ph<3) return {name:"紅色",color:"#ec7185"};
+  if(ph<6) return {name:"粉紅色",color:"#f39fc6"};
+  if(ph<8) return {name:"紫色",color:"#bd97e7"};
+  if(ph<9) return {name:"藍色",color:"#85a5f2"};
+  if(ph<11) return {name:"藍綠色",color:"#6dc9bd"};
+  return {name:"黃綠色",color:"#bfd772"};
+}
+function saturation(s) {return limits[s.solute][(s.temp-20)/20]*s.volume/100;}
+function dissolveText(s) {
+  if (!s.added) return "先加入一匙固體，再按攪拌。";
+  const remaining = s.added-s.dissolved;
+  return "已加入 "+s.added+" g，已溶解 "+s.dissolved.toFixed(1)+" g。"+
+    (remaining>.001 ? "杯底還有 "+remaining.toFixed(1)+" g 固體。" : "杯底看不到固體。");
+}
+function mixPH(drops) {
+  const values=[3,4.1,4.6,5,5.5,7,7.6,7.9,8.1,8.2,8.3];
+  return values[drops];
+}
+function render() {
+  const s = state[active];
+  let title, hint, fields="", actions, result, visual;
+  if(active==="dissolve") {
+    title="溶解實驗"; hint="試著用相同水量比較食鹽和砂糖。更換固體或水量會換一杯水。";
+    fields=select("固體","solute",solutes,s.solute)+select("水量","volume",{50:"50 mL",100:"100 mL"},s.volume);
+    actions=button("add","＋ 加入一匙（5 g）",true,s.added>=500)+button("stir","攪拌")+button("heat","加熱 20°C",false,s.temp>=60)+button("reset","換一杯水");
+    result=dissolveText(s);
+    visual=beaker("#9adfd4",s.volume===50?39:67,s.added-s.dissolved>.001)+"<p>"+s.volume+" mL · "+s.temp+"°C</p>";
+  } else if(active==="indicator") {
+    title="酸鹼指示劑"; hint="換一種檢測工具，試試同一杯液體會出現什麼結果。";
+    fields=select("液體","sample",Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,v[0]])),s.sample)+select("工具","tool",tools,s.tool);
+    actions=button("test","進行檢測",true)+button("reset","重設");
+    const view=s.observed?indicator(samples[s.sample][1],s.tool):{};
+    result=view.name?"觀察結果： "+view.name:"選好試樣與工具後，按「進行檢測」。";
+    visual=beaker(view.color||"#cae8ed",58)+(view.strip?'<span class="tool" aria-hidden="true" style="--strip:'+view.strip+'"></span>':"")+"<p>"+samples[s.sample][0]+"</p>";
+  } else if(active==="conduct") {
+    title="導電實驗"; hint="把相同電路接到不同液體，比較燈泡亮度。";
+    fields=select("液體","sample",Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,v[0]])),s.sample);
+    actions=button("connect",s.connected?"斷開電路":"接通電路",true)+button("reset","重設");
+    const brightness=samples[s.sample][2];
+    result=s.connected?["燈泡沒有亮。","燈泡微亮。","燈泡亮了。","燈泡很亮。"][brightness]:"電路尚未接通。";
+    visual='<span class="lamp" aria-hidden="true" style="opacity:'+(s.connected?[.25,.55,.8,1][brightness]:.25)+'">💡</span>'+beaker("#9adfd4",50)+"<p>"+samples[s.sample][0]+"</p>";
+  } else {
+    title="酸鹼中和"; hint="杯中有稀釋白醋。每加入一份小蘇打水，就重新測一次 pH。";
+    actions=button("drop","＋ 加一份小蘇打水",true,s.drops>=10)+button("test","測量 pH")+button("reset","重新調配");
+    const ph=mixPH(s.drops);
+    result=s.tested?"pH 約 "+ph.toFixed(1)+"，"+nature(ph)+"。":s.drops&&s.drops<=5?"杯裡冒出氣泡。再測量 pH 觀察變化。":"按「測量 pH」查看目前的酸鹼性。";
+    visual=beaker("#b2d7eb",43+s.drops*3)+"<p>已加入 "+s.drops+" 份小蘇打水</p>";
+  }
+  byId("bench").innerHTML=visual;
+  byId("work").innerHTML="<h3>"+title+"</h3><p>"+hint+"</p><div class='controls'>"+fields+"</div><div class='actions'>"+actions+"</div><p class='readout' role='status' aria-atomic='true'>"+result+"</p>";
+  Array.from(byId("stations").children).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.station===active)));
+}
+byId("stations").innerHTML=stations.map(([key,icon,name,desc,color])=>
+  '<button class="station" data-station="'+key+'" style="--tile:'+color+'"><span aria-hidden="true">'+icon+'</span>'+name+'<small>'+desc+'</small></button>').join("");
+byId("stations").addEventListener("click",event=>{
+  const target=event.target.closest("[data-station]");
+  if(target) {active=target.dataset.station;render();}
+});
+byId("work").addEventListener("change",event=>{
+  const {name,value}=event.target;
+  if(!name) return;
+  const s=state[active];
+  s[name]=name==="volume"?Number(value):value;
+  if(active==="dissolve") Object.assign(s,{added:0,dissolved:0});
+  if(active==="indicator") s.observed=false;
+  if(active==="conduct") s.connected=false;
+  render();
+  byId("work").querySelector('[name="'+name+'"]').focus();
+});
+byId("work").addEventListener("click",event=>{
+  const action=event.target.dataset.action;
+  if(!action) return;
+  const s=state[active];
+  if(action==="reset") state[active]=fresh[active]();
+  if(action==="add") s.added+=5;
+  if(action==="heat") s.temp+=20;
+  if(action==="stir") {
+    s.dissolved=Math.min(s.added,saturation(s));
+    if(s.added) record(solutes[s.solute]+"、"+s.volume+" mL、"+s.temp+"°C。"+dissolveText(s));
+  }
+  if(action==="connect") {
+    s.connected=!s.connected;
+    if(s.connected) record(samples[s.sample][0]+"｜"+["燈泡沒亮","燈泡微亮","燈泡亮了","燈泡很亮"][samples[s.sample][2]]);
+  }
+  if(action==="drop") {s.drops++;s.tested=false;}
+  if(action==="test" && active==="indicator") {
+    s.observed=true;
+    record(samples[s.sample][0]+"＋"+tools[s.tool]+"｜"+indicator(samples[s.sample][1],s.tool).name);
+  }
+  if(action==="test" && active==="mix") {
+    s.tested=true;
+    record("中和｜加入 "+s.drops+" 份小蘇打水，pH 約 "+mixPH(s.drops).toFixed(1));
+  }
+  render();
+  (byId("work").querySelector('[data-action="'+action+'"]:not(:disabled)')||byId("work").querySelector("[data-action='reset']")).focus();
+});
+const questions={
+  pre:[
+    ["砂糖攪拌後看不見了，它到哪裡去了？",["分散在水裡","全部飄到空氣中","變成水"],"砂糖溶解後仍然存在於水中。"],
+    ["哪一杯通常是酸性的？",["檸檬汁","蒸餾水","小蘇打水"],"檸檬汁含有檸檬酸。"],
+    ["要比較水溫對溶解量的影響，哪個條件應該維持相同？",["水量和固體種類","水溫","實驗結果"],"一次只改變水溫，才能比較水溫造成的差異。"],
+    ["酸性的白醋會讓哪種試紙變色？",["藍色石蕊試紙","紅色石蕊試紙","兩種都會"],"酸性使藍色石蕊試紙變紅。"]
+  ],
+  review:[
+    ["在 20°C、100 mL 水中加入 40 g 食鹽並充分攪拌，杯底會如何？",["剩下一些未溶食鹽","所有食鹽都會溶解","食鹽會變成砂糖"],"這些水在 20°C 約可溶解 35.9 g 食鹽。"],
+    ["肥皂水滴入紫色高麗菜汁後，通常會偏向什麼顏色？",["藍綠色","粉紅色","紅色"],"紫色高麗菜汁遇到鹼性的肥皂水會偏藍綠色。"],
+    ["食鹽水和砂糖水，哪一杯比較能點亮本實驗的燈泡？",["食鹽水","砂糖水","亮度相同"],"食鹽水中的離子可以移動並傳遞電荷。"],
+    ["把小蘇打水逐次加入稀釋白醋，模型中 pH 有什麼變化？",["逐漸上升","逐漸下降","一直維持相同"],"小蘇打水消耗白醋中的酸，酸性減弱，pH 上升。"],
+    ["酸與鹼混合後，一定恰好變成中性嗎？",["要看用量和濃度","一定是中性","一定是鹼性"],"酸或鹼若有剩餘，混合液可能仍呈酸性或鹼性。"]
+  ]
+};
+function shuffle(items) {
+  const values=[...items];
+  for(let index=values.length-1;index>0;index--) {
+    const chosen=Math.floor(Math.random()*(index+1));
+    [values[index],values[chosen]]=[values[chosen],values[index]];
+  }
+  return values;
+}
+let quiz;
+byId("quiz-menu").addEventListener("click",event=>{
+  const key=event.target.dataset.quiz;
+  if(!key) return;
+  quiz={key,items:shuffle(questions[key]),index:0,score:0};
+  showQuestion();
+});
+function showQuestion() {
+  const root=byId("quiz");
+  if(quiz.index===quiz.items.length) {
+    const score=quiz.score+" / "+quiz.items.length;
+    history.scores[quiz.key]=score;
+    save();
+    root.innerHTML="<p class='readout' tabindex='-1'>完成！答對 "+score+" 題。</p>";
+    root.firstElementChild.focus();
+    return;
+  }
+  const [prompt,choices,explanation]=quiz.items[quiz.index];
+  root.innerHTML="<p class='readout' tabindex='-1'>第 "+(quiz.index+1)+" / "+quiz.items.length+" 題｜"+prompt+
+    "</p><div class='quiz-options'></div><p class='readout' role='status' hidden></p><button class='primary' hidden>"+(quiz.index===quiz.items.length-1?"看結果":"下一題")+"</button>";
+  const [heading,options,feedback,next]=root.children;
+  next.onclick=()=>{quiz.index++;showQuestion();};
+  shuffle(choices).forEach(choice=>{
+    const option=document.createElement("button");
+    option.textContent=choice;
+    if(choice===choices[0]) option.dataset.correct="true";
+    option.onclick=()=>{
+      const correct=choice===choices[0];
+      quiz.score+=Number(correct);
+      for(const candidate of options.children) {
+        candidate.disabled=true;
+        if(candidate.dataset.correct) candidate.classList.add("correct");
+      }
+      option.classList.add("chosen",correct?"correct":"wrong");
+      feedback.textContent=(correct?"答對了！":"正確答案是「"+choices[0]+"」。")+explanation;
+      feedback.hidden=false;
+      next.hidden=false;
+      next.focus();
+    };
+    options.append(option);
+  });
+  heading.focus();
+}
+render();
+renderHistory();
+</script>
+</html>
