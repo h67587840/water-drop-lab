@@ -13,13 +13,26 @@ section{scroll-margin-top:16px;margin-bottom:28px}.stations{display:grid;grid-te
 .panel{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(16px,3vw,27px)}.lab{display:grid;grid-template-columns:minmax(175px, .7fr) 1.3fr;gap:20px}.bench{background:#f0f8f3;border-radius:16px;min-height:250px;display:grid;place-items:center;align-content:center;gap:13px;padding:15px;text-align:center}.bench p{margin:0;font-weight:750}.meter{font-variant-numeric:tabular-nums}.controls{display:flex;flex-wrap:wrap;gap:10px}.controls label{display:grid;gap:3px;font-weight:700}.controls select{padding:.42rem;border:1px solid #91b3a6;border-radius:8px;background:white;color:inherit}.readout{margin-top:14px;padding:12px;border-radius:12px;background:#eef7f4;min-height:50px}.tool{display:inline-block;width:64px;height:15px;background:var(--strip,transparent);border-radius:4px;vertical-align:middle}.lamp{font-size:2.5rem}.log{margin:.5rem 0 0;padding-left:1.5rem}.quiz-options{display:grid;gap:8px;max-width:520px}.quiz-options button{text-align:left}.quiz-options .correct{background:#d1f2d7;opacity:1}.quiz-options .wrong{background:#ffe2dd;opacity:1}.quiz-options .chosen{outline:2px solid var(--green);opacity:1}[hidden]{display:none!important}.lesson details{margin:8px 0;padding:9px 12px;background:#f0f8f3;border-radius:10px}.lesson summary{cursor:pointer;font-weight:750}.lesson details p{margin:8px 0 0}footer{color:#496d62;padding-block:0 24px}.split{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
 @media(max-width:710px){.hero{grid-template-columns:1fr;margin-top:16px;gap:0}.art{min-height:195px}.intro{padding-bottom:18px}.stations{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}@media(max-width:485px){nav,main,footer{padding-inline:14px}.lab{grid-template-columns:1fr}.bench{min-height:220px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.micro{grid-column:1/-1;border:1px solid var(--line);border-radius:16px;background:#f0f8f3;padding:16px}
+.micro summary{cursor:pointer;color:var(--green);font-weight:750;width:fit-content}
+.micro-body{display:grid;grid-template-columns:minmax(155px,240px) minmax(0,1fr);align-items:center;gap:20px;margin-top:12px}
+.lens{aspect-ratio:1;max-width:230px;width:100%;margin:auto;position:relative;border:5px solid #3d7968;border-radius:50%;background:#fff;overflow:hidden;box-shadow:4px 5px 0 #c8e6d7}
+.particle{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;border-radius:999px;padding:.1em .4em;white-space:nowrap;background:var(--particle);color:#173b36;font-size:clamp(.62rem,2vw,.84rem);font-weight:750;animation:drift 3s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes drift{to{transform:translate(var(--dx),-6px)}}
+.micro-legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding:0;margin:0 0 8px;list-style:none;font-size:.875rem}
+.micro-legend li::before{content:"";display:inline-block;width:.75em;height:.75em;background:var(--particle);border:1px solid #618277;border-radius:50%;margin-right:.3em}
+.micro-note{font-size:.85rem;margin:0}
+@media(max-width:485px){.micro-body{grid-template-columns:1fr}}
 </style>
 <header id="top"><nav aria-label="主選單"><a class="brand" href="#top"><span aria-hidden="true">💧</span>水滴研究所</a><div><a href="#lab">實驗室</a><a href="#learn">觀念筆記</a><a href="#practice">測驗</a><a href="#records">我的紀錄</a></div></nav>
 <p class="credit">該網頁為國立清華大學劉品宏、私立華盛頓國民小學劉品宏老師製作。</p>
 </header>
 <main>
 <section class="hero" aria-labelledby="title"><div class="intro"><h1 id="title">神奇的水溶液</h1><p>動手攪一攪、滴一滴、測一測。看看杯子裡藏著哪些秘密！</p><div class="actions"><a class="btn primary" href="#lab">開始實驗 →</a><a class="btn" href="#practice">試試前測</a></div></div><div class="art" aria-hidden="true"><span class="spark">✦</span><span class="spark">✧</span><div class="cup hero-cup"><div class="fill"><span class="face">• ᴗ •</span></div></div></div></section>
-<section id="lab"><h2>選一個實驗站</h2><p>先猜結果，再動手驗證。選擇其他實驗站時可以回來繼續原本的操作。</p><div class="stations" id="stations" aria-label="實驗站"></div><div class="panel lab"><div id="bench" class="bench"></div><div id="work"></div></div></section>
+<section id="lab"><h2>選一個實驗站</h2><p>先猜結果，再動手驗證。選擇其他實驗站時可以回來繼續原本的操作。</p><div class="stations" id="stations" aria-label="實驗站"></div><div class="panel lab"><div id="bench" class="bench"></div><div id="work"></div>
+<details class="micro" id="microscope"><summary>🔍 微觀放大鏡</summary><div class="micro-body"><div class="lens" id="particles" aria-hidden="true"></div><div><h3>水裡有哪些粒子？</h3><ul class="micro-legend" id="particle-legend"></ul><p id="particle-explanation" role="status"></p><p class="micro-note">粒子的大小與數量為教學示意。</p></div></div></details>
+</div></section>
 <section id="learn" class="panel lesson"><h2>觀念筆記</h2>
 <details><summary>溶解與飽和</summary><p>溶解後，溶質仍在水中。固定水量和溫度下，水能溶解的溶質有限。溶液飽和後，繼續加入的固體可能留在杯底。</p></details>
 <details><summary>酸鹼與指示劑</summary><p>酸性會使藍色石蕊試紙變紅，鹼性會使紅色石蕊試紙變藍。中性水溶液不會改變紅、藍石蕊的顏色。</p><p>加入紫色高麗菜汁後，酸性溶液呈現偏紅色，鹼性溶液呈現偏藍綠色，中性溶液則維持紫色。</p></details>
@@ -118,6 +131,62 @@ function mixPH(drops) {
   const values=[3,4.1,4.6,5,5.5,7,7.6,7.9,8.1,8.2,8.3];
   return values[drops];
 }
+
+const particleTypes = {
+  water:["H₂O","水分子","#c5ecf6"], sodium:["Na⁺","鈉離子","#dfd3fa"],
+  chloride:["Cl⁻","氯離子","#c7efdc"], sugar:["糖","糖分子","#ffe5a2"],
+  bicarbonate:["HCO₃⁻","碳酸氫根離子","#c7efdc"], acid:["CH₃COOH","醋酸分子","#ffe0bf"],
+  acetate:["CH₃COO⁻","醋酸根離子","#fbd6e7"], hydronium:["H₃O⁺","水合氫離子","#ffcbd4"],
+  hydroxide:["OH⁻","氫氧根離子","#cddffb"], citric:["C₆H₈O₇","檸檬酸分子","#ffe0bf"],
+  citrate:["C₆H₇O₇⁻","檸檬酸的第一階段游離產物","#fbd6e7"], calcium:["Ca²⁺","鈣離子","#dfd3fa"],
+  carbonic:["H₂CO₃","碳酸分子","#ffe0bf"], soap:["RCOO⁻","脂肪酸根離子（示意）","#c7efdc"]
+};
+const waterView = [[], "水由水分子組成。這裡省略了純水中極少量的離子。"];
+const soluteViews = {
+  salt:[["sodium","chloride","sodium","chloride"],"食鹽溶於水後，晶體中的鈉離子和氯離子分開，分散到水中。這稱為解離。"],
+  sugar:[["sugar","sugar","sugar"],"砂糖溶解後以完整的糖分子分散在水中。"],
+  baking:[["sodium","bicarbonate","sodium","bicarbonate"],"小蘇打溶於水後解離成鈉離子和碳酸氫根離子。"],
+  citric:[["citric","citric","citrate","hydronium"],"檸檬酸是弱酸。部分檸檬酸分子把氫離子交給水，形成水合氫離子。圖中示意第一階段游離。"]
+};
+const vinegarView = [["acid","acid","acid","acetate","hydronium"],"白醋中的醋酸是弱酸。部分醋酸分子把氫離子交給水，形成醋酸根離子與水合氫離子。這稱為游離。"];
+const sampleViews = {
+  water:waterView, vinegar:vinegarView, salt:soluteViews.salt, sugar:soluteViews.sugar, baking:soluteViews.baking,
+  lemon:soluteViews.citric,
+  soda:[["carbonic","carbonic","bicarbonate","hydronium"],"以碳酸為例。溶於水的二氧化碳可形成碳酸，部分碳酸再游離。"],
+  soap:[["sodium","soap","hydroxide"],"以鈉皂為例，水中有鈉離子、脂肪酸根離子，也有使溶液呈鹼性的氫氧根離子。"],
+  lime:[["calcium","hydroxide","hydroxide"],"石灰水含鈣離子與氫氧根離子。"]
+};
+function particleView() {
+  const s = state[active];
+  if(active==="dissolve") {
+    if(s.dissolved>0) return soluteViews[s.solute];
+    if(!s.added) return waterView;
+    const message = limits[s.solute] ? "按下「攪拌」，就能觀察這種固體溶解後在水裡的樣子。" :
+      solutes[s.solute]+"在本實驗中無法溶解。放大鏡顯示液相中的水分子。";
+    return [[],message];
+  }
+  if(active!=="mix") return sampleViews[s.sample];
+  if(!s.drops) return vinegarView;
+  if(s.drops<5) return [["acid","acetate","sodium","hydronium"],"加入小蘇打水後，碳酸氫根會與酸反應，仍有醋酸留在水中。"];
+  if(s.drops===5) return [["acetate","sodium","acetate","sodium"],"接近中和時，水裡仍有鈉離子和醋酸根離子。"];
+  return [["acetate","sodium","bicarbonate","sodium"],"繼續加入小蘇打水後，水裡會有剩餘的碳酸氫根離子。"];
+}
+function renderMicroscope() {
+  const [species, explanation] = particleView();
+  const positions = [[27,29],[68,27],[42,47],[72,50],[25,64],[59,68],[39,79],[58,13],[45,22],[78,66],[64,84],[21,48]];
+  const water = Array(species.length ? 5 : 9).fill("water");
+  byId("particles").innerHTML = [...species,...water].map((key,index)=>{
+    const [symbol,,color] = particleTypes[key];
+    const [x,y] = positions[index];
+    return '<span class="particle" style="--x:'+x+'%;--y:'+y+'%;--particle:'+color+';--dx:'+(index%2?5:-5)+'px;--delay:'+(-index/3)+'s">'+symbol+'</span>';
+  }).join("");
+  byId("particle-legend").innerHTML = [...new Set(["water",...species])].map(key=>{
+    const [symbol,name,color] = particleTypes[key];
+    return '<li style="--particle:'+color+'">'+symbol+' '+name+'</li>';
+  }).join("");
+  byId("particle-explanation").textContent = explanation;
+}
+
 function render() {
   const s = state[active];
   let title, hint, fields="", actions, result, visual;
@@ -150,6 +219,7 @@ function render() {
     visual=beaker("#b2d7eb",43+s.drops*3)+"<p>已加入 "+s.drops+" 份小蘇打水</p>";
   }
   byId("bench").innerHTML=visual;
+  renderMicroscope();
   byId("work").innerHTML="<h3>"+title+"</h3><p>"+hint+"</p><div class='controls'>"+fields+"</div><div class='actions'>"+actions+"</div><p class='readout' role='status' aria-atomic='true'>"+result+"</p>";
   Array.from(byId("stations").children).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.station===active)));
 }
