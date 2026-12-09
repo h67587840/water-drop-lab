@@ -39,7 +39,7 @@ section{scroll-margin-top:16px;margin-bottom:28px}.stations{display:grid;grid-te
 <details><summary>水溶液的導電</summary><p>食鹽溶於水會產生可移動的離子。砂糖溶於水主要以不帶電的分子存在，在本實驗的電路中不會點亮燈泡。</p></details>
 <details><summary>酸鹼中和</summary><p>酸和鹼反應會消耗彼此。混合後的酸鹼性要看加入的量和濃度。白醋和小蘇打反應時還會產生二氧化碳氣泡。</p></details></section>
 <div class="split">
-<section id="practice" class="panel"><h2>練習測驗</h2><p>答完一題就能看解析。交卷時會把學生代號和測驗成績送給老師。</p><div class="controls"><label>學生代號<input id="student-code" type="text" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,23}" required aria-describedby="code-hint" autocapitalize="off" autocomplete="off"></label></div><p id="code-hint">請使用老師給的代號，可輸入英文字母、數字、底線和連字號。</p><div class="actions" id="quiz-menu"><button data-quiz="pre">課前前測</button><button data-quiz="review">單元總複習</button></div><div id="quiz"></div></section>
+<section id="practice" class="panel"><h2>練習測驗</h2><p>答完一題就能看解析。交卷時會把學生代號和測驗成績送給老師。</p><div class="controls"><label>學生代號<input id="student-code" type="text" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,23}" required aria-describedby="code-hint" autocapitalize="off" autocomplete="off"></label></div><p id="code-hint">請使用老師給的代號，可輸入英文字母、數字、底線和連字號。</p><div class="actions" id="quiz-menu"><button data-quiz="pre">課前前測</button><button data-quiz="review">單元總複習</button><button data-quiz="kitchen">廚房裡的科學複習</button></div><div id="quiz"></div></section>
 <section id="records" class="panel"><h2>我的紀錄</h2><p>紀錄保存在目前使用的瀏覽器。</p><div id="scores"></div><h3>最近的實驗觀察</h3><ul class="log" id="log"></ul></section>
 </div>
 </main>
@@ -84,7 +84,7 @@ function record(message) {
   save();
 }
 function renderHistory() {
-  const names = {pre:"課前前測",review:"單元總複習"};
+  const names = {pre:"課前前測",review:"單元總複習",kitchen:"廚房裡的科學複習"};
   byId("scores").replaceChildren(...Object.entries(names).map(([key,name])=>{
     const p = document.createElement("p");
     p.textContent = name+"｜"+(history.scores[key] ? "最近一次 "+history.scores[key] : "尚未完成");
@@ -268,6 +268,20 @@ byId("work").addEventListener("click",event=>{
   (byId("work").querySelector('[data-action="'+action+'"]:not(:disabled)')||byId("work").querySelector("[data-action='reset']")).focus();
 });
 const questions={
+  kitchen:[
+    ["兩瓶白色調味品的標籤掉了。老師已確認材料可以安全觀察，你可以怎麼辨識？",["觀察顏色和顆粒，用乾淨工具感受粗細，再用手輕搧辨識氣味","兩種都直接放進嘴裡試味道","只看顏色，白色的一定是同一種"],"可以比較顏色、顆粒或粉末的外觀、粗細與氣味。聞氣味時用手輕搧。"],
+    ["同學提議舔一點實驗用白色粉末來確認是不是糖。你會怎麼回應？",["實驗材料不可放入口中，改用安全的觀察方法","只要舔一點就安全","看起來像食材就可以吃"],"任何實驗材料都不可放入口中，即使它看起來像平常會吃的食材。"],
+    ["砂糖加進水中攪拌後，看不見糖粒，各處的糖水都一樣。這叫什麼？",["溶解","凝固","蒸發"],"砂糖均勻分散在水中，這個現象叫溶解。"],
+    ["哪一杯最符合「水溶液」的例子？",["食鹽完全溶解、分布均勻的一杯水","搖過以後仍看得到沙粒的一杯水","油和水靜置後分成兩層的一杯液體"],"食鹽完全溶在水中後形成均勻的食鹽水，屬於水溶液。"],
+    ["量筒放在平桌上，水面中央最低處在 50 mL。要怎麼讀？",["眼睛平視彎曲水面中央的最低處，讀成 50 mL","從上方看兩側較高的位置","把量筒傾斜，讀靠近自己的水面"],"用量筒量水時，要讓視線和凹液面的最低處同高，再讀刻度。"],
+    ["想讓每組都取得一平匙砂糖，應該怎麼做？",["舀取砂糖後，用玻璃棒沿匙口刮除多出的砂糖","把砂糖堆得越高越好","拿著湯匙抖幾下就算一平匙"],"玻璃棒沿著湯匙邊緣刮平，可以得到一平匙砂糖。"],
+    ["廚房和家裡的哪些情境用到了溶解？",["湯裡加鹽、洗衣水加洗衣粉、檸檬汁加糖，還有發泡錠放進開水","只有湯裡加鹽","只有發泡錠冒泡，其他都是蒸發"],"這些情境都會有物質溶於液體。發泡錠除了溶解，還會反應產生氣泡。"],
+    ["固定水量和水溫，一直加食鹽並充分攪拌，最後杯底還有鹽粒。這表示什麼？",["這杯水在目前條件下能溶解的食鹽量有限","食鹽從一開始就完全無法溶於水","只要一直攪拌，任何量的食鹽都會溶解"],"固定水量和水溫下，水能溶解的食鹽有限。達到飽和後，多加的食鹽會留下。"],
+    ["三杯分別有 50 mL 室溫水、100 mL 室溫水、50 mL 溫水。與第一杯相比，後兩杯通常能溶解多少砂糖？",["後兩杯通常都能溶解更多砂糖","只有水量較少的杯子能溶解更多","三杯一定一樣多"],"對砂糖來說，增加水量或提高水溫，通常都能增加可溶解的量。"],
+    ["要用紫色高麗菜汁比較可溶的粉末 A 和 B 的酸鹼性，哪個做法最公平？",["各取等量粉末分別溶在等量水中，再各滴入等量高麗菜汁比色","把兩種粉末混在同一杯再滴試劑","直接看乾粉的顏色判斷酸鹼性"],"先分別配成水溶液，再用同樣的指示劑比色，才能分辨各自的酸鹼性。"],
+    ["科學小廚房有三杯未知水溶液。滴入等量紫色高麗菜汁後，甲偏紅、乙偏藍綠、丙維持紫色。三杯依序是什麼？",["酸性、鹼性、中性","鹼性、酸性、中性","中性、鹼性、酸性"],"在本測驗使用的比色規則中，偏紅代表酸性，偏藍綠代表鹼性，維持紫色代表中性。"],
+    ["小琪想確認哪杯是小蘇打水。加入紫色高麗菜汁後，她應該先留意哪一杯？",["偏藍綠色的那杯","偏紅色的那杯","維持紫色的那杯"],"小蘇打水呈弱鹼性。紫色高麗菜汁呈偏藍或藍綠色時，可作為判斷鹼性的線索。"]
+  ],
   pre:[
     ["砂糖攪拌後看不見了，它到哪裡去了？",["分散在水裡","全部飄到空氣中","變成水"],"砂糖溶解後仍然存在於水中。"],
     ["哪一杯通常是酸性的？",["檸檬汁","蒸餾水","小蘇打水"],"檸檬汁含有檸檬酸。"],
