@@ -39,7 +39,7 @@ section{scroll-margin-top:16px;margin-bottom:28px}.stations{display:grid;grid-te
 <details><summary>水溶液的導電</summary><p>食鹽溶於水會產生可移動的離子。砂糖溶於水主要以不帶電的分子存在，在本實驗的電路中不會點亮燈泡。</p></details>
 <details><summary>酸鹼中和</summary><p>酸和鹼反應會消耗彼此。混合後的酸鹼性要看加入的量和濃度。白醋和小蘇打反應時還會產生二氧化碳氣泡。</p></details></section>
 <div class="split">
-<section id="practice" class="panel"><h2>練習測驗</h2><p>答完一題就能看解析。</p><div class="actions" id="quiz-menu"><button data-quiz="pre">課前前測</button><button data-quiz="review">單元總複習</button></div><div id="quiz"></div></section>
+<section id="practice" class="panel"><h2>練習測驗</h2><p>答完一題就能看解析。交卷時會把學生代號和測驗成績送給老師。</p><div class="controls"><label>學生代號<input id="student-code" type="text" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,23}" required aria-describedby="code-hint" autocapitalize="off" autocomplete="off"></label></div><p id="code-hint">請使用老師給的代號，可輸入英文字母、數字、底線和連字號。</p><div class="actions" id="quiz-menu"><button data-quiz="pre">課前前測</button><button data-quiz="review">單元總複習</button></div><div id="quiz"></div></section>
 <section id="records" class="panel"><h2>我的紀錄</h2><p>紀錄保存在目前使用的瀏覽器。</p><div id="scores"></div><h3>最近的實驗觀察</h3><ul class="log" id="log"></ul></section>
 </div>
 </main>
@@ -290,11 +290,34 @@ function shuffle(items) {
   }
   return values;
 }
+const scoresEndpoint = "https://script.google.com/macros/s/AKfycbzd39as27VVxSIWD3i2IwKFIpgUztvitF5EirWRVaaxuMxR6nwCUhpF1-hYWIv4GUDmig/exec";
 let quiz;
+async function submitScore(attempt) {
+  const status = byId("submission-status");
+  const retry = byId("retry-score");
+  retry.hidden = true;
+  status.textContent = "正在傳送成績…";
+  try {
+    const response = await fetch(scoresEndpoint,{
+      method:"POST",
+      body:JSON.stringify(attempt),
+      credentials:"omit",
+      signal:AbortSignal.timeout(15000)
+    });
+    if(!response.ok || !(await response.json()).ok) throw new Error("Score rejected");
+    status.textContent = "成績已送給老師。";
+  } catch {
+    status.textContent = "未收到交卷確認。請重試，重送同一份作答不會重複計分。";
+    retry.hidden = false;
+  }
+}
 byId("quiz-menu").addEventListener("click",event=>{
   const key=event.target.dataset.quiz;
   if(!key) return;
-  quiz={key,items:shuffle(questions[key]),index:0,score:0};
+  const code=byId("student-code");
+  code.value=code.value.trim();
+  if(!code.reportValidity()) return;
+  quiz={key,items:shuffle(questions[key]),index:0,score:0,attempt:{id:crypto.randomUUID(),student:code.value,quiz:key,answers:[]}};
   showQuestion();
 });
 function showQuestion() {
@@ -303,13 +326,16 @@ function showQuestion() {
     const score=quiz.score+" / "+quiz.items.length;
     history.scores[quiz.key]=score;
     save();
-    root.innerHTML="<p class='readout' tabindex='-1'>完成！答對 "+score+" 題。</p>";
+    root.innerHTML="<p class='readout' tabindex='-1'>完成！答對 "+score+" 題。</p><p id='submission-status' role='status'></p><button id='retry-score' hidden>重新傳送成績</button>";
+    const attempt=quiz.attempt;
+    byId("retry-score").onclick=()=>submitScore(attempt);
+    void submitScore(attempt);
     root.firstElementChild.focus();
     return;
   }
   const [prompt,choices,explanation]=quiz.items[quiz.index];
   root.innerHTML="<p class='readout' tabindex='-1'>第 "+(quiz.index+1)+" / "+quiz.items.length+" 題｜"+prompt+
-    "</p><div class='quiz-options'></div><p class='readout' role='status' hidden></p><button class='primary' hidden>"+(quiz.index===quiz.items.length-1?"看結果":"下一題")+"</button>";
+    "</p><div class='quiz-options'></div><p class='readout' role='status' hidden></p><button class='primary' hidden>"+(quiz.index===quiz.items.length-1?"交卷並看結果":"下一題")+"</button>";
   const [heading,options,feedback,next]=root.children;
   next.onclick=()=>{quiz.index++;showQuestion();};
   shuffle(choices).forEach(choice=>{
@@ -319,6 +345,7 @@ function showQuestion() {
     option.onclick=()=>{
       const correct=choice===choices[0];
       quiz.score+=Number(correct);
+      quiz.attempt.answers[questions[quiz.key].indexOf(quiz.items[quiz.index])]=choices.indexOf(choice);
       for(const candidate of options.children) {
         candidate.disabled=true;
         if(candidate.dataset.correct) candidate.classList.add("correct");
