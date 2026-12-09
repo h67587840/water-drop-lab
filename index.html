@@ -43,8 +43,9 @@ const samples = {
   baking:["小蘇打水",8.3,2], soap:["肥皂水",10,2], lime:["石灰水",12,2]
 };
 const tools = {cabbage:"紫色高麗菜汁",blue:"藍色石蕊試紙",red:"紅色石蕊試紙",ph:"pH 計"};
-const solutes = {salt:"食鹽",sugar:"砂糖",baking:"小蘇打"};
-const limits = {salt:[35.9,36.4,37.1],sugar:[204,238,287],baking:[9.6,12.7,16.4]};
+const solutes = {salt:"食鹽",sugar:"砂糖",baking:"小蘇打",citric:"檸檬酸",pepper:"黑胡椒粒",flour:"麵粉",sand:"沙子",stone:"石頭"};
+// 各溫度下，每 100 g 水可溶解的公克數。檸檬酸由飽和溶液質量百分比換算。
+const limits = {salt:[35.9,36.4,37.1],sugar:[204,238,287],baking:[9.6,12.7,16.4],citric:[145.1,218.5,277.4]};
 const fresh = {
   dissolve:()=>({solute:"salt",volume:100,temp:20,added:0,dissolved:0}),
   indicator:()=>({sample:"vinegar",tool:"cabbage",observed:false}),
@@ -99,9 +100,13 @@ function indicator(ph,tool) {
   if(ph<11) return {name:"藍綠色",color:"#6dc9bd"};
   return {name:"黃綠色",color:"#bfd772"};
 }
-function saturation(s) {return limits[s.solute][(s.temp-20)/20]*s.volume/100;}
+function saturation(s) {return (limits[s.solute]?.[(s.temp-20)/20] ?? 0)*s.volume/100;}
 function dissolveText(s) {
   if (!s.added) return "先加入一匙固體，再按攪拌。";
+  if (!limits[s.solute]) {
+    const observation = s.solute==="flour" ? "麵粉會分散在水中，使水變混濁。" : "水中仍看得到固體。";
+    return solutes[s.solute]+"無法溶解。已加入 "+s.added+" g。"+observation;
+  }
   const remaining = s.added-s.dissolved;
   return "已加入 "+s.added+" g，已溶解 "+s.dissolved.toFixed(1)+" g。"+
     (remaining>.001 ? "杯底還有 "+remaining.toFixed(1)+" g 固體。" : "杯底看不到固體。");
@@ -118,7 +123,8 @@ function render() {
     fields=select("固體","solute",solutes,s.solute)+select("水量","volume",{50:"50 mL",100:"100 mL"},s.volume);
     actions=button("add","＋ 加入一匙（5 g）",true,s.added>=500)+button("stir","攪拌")+button("heat","加熱 20°C",false,s.temp>=60)+button("reset","換一杯水");
     result=dissolveText(s);
-    visual=beaker("#9adfd4",s.volume===50?39:67,s.added-s.dissolved>.001)+"<p>"+s.volume+" mL · "+s.temp+"°C</p>";
+    const cloudy = s.solute==="flour" && s.added>0;
+    visual=beaker(cloudy?"#e8dfc9":"#9adfd4",s.volume===50?39:67,!cloudy && s.added-s.dissolved>.001)+"<p>"+s.volume+" mL · "+s.temp+"°C</p>";
   } else if(active==="indicator") {
     title="酸鹼指示劑"; hint="換一種檢測工具，試試同一杯液體會出現什麼結果。";
     fields=select("液體","sample",Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,v[0]])),s.sample)+select("工具","tool",tools,s.tool);
